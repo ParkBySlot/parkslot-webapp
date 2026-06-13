@@ -1,0 +1,53 @@
+# Supabase project configuration.
+# Docs: https://supabase.com/docs/guides/cli/config
+# `project_id` is a local identifier (used by the CLI for local dev).
+project_id = "parkslot-webapp"
+
+[api]
+enabled = true
+# Schemas exposed through the auto-generated REST/GraphQL API.
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+port = 54321
+
+[db]
+# Local Postgres port (supabase start).
+port = 54322
+# Shadow DB port used for diffing migrations.
+shadow_port = 54320
+# Must match the major version of your hosted project.
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+# Local email testing inbox (for auth confirmation emails).
+enabled = true
+port = 54324
+
+[auth]
+enabled = true
+# Base URL of the site, used in auth redirect links.
+site_url = "http://127.0.0.1:3000"
+# Additional allowed redirect URLs (the four frontends in dev).
+additional_redirect_urls = [
+  "http://127.0.0.1:3000",
+  "http://127.0.0.1:3001",
+  "http://127.0.0.1:3002"
+]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+# Allow new users to sign up.
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+# Set true in production to require email verification before login.
+enable_confirmations = false
+
+# Example external OAuth provider (disabled by default; enable later if needed).
+[auth.external.google]
+enabled = false
