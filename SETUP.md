@@ -42,7 +42,8 @@ On `production`, tick **Required reviewers** and add yourself.
 
 ## 4. Apply the database (dev first)
 
-Open a pull request **`feature/booking-schema` → `develop`**.
+First merge **`chore/supabase-ci` → `develop`** (and into `main`) so the workflow exists there.
+Then open a pull request **`feature/booking-schema` → `develop`**.
 The *Supabase migrations* check runs a dry run and lists the 7 migration files.
 Merge it. The workflow then applies them to `parkbyslot-dev`.
 
