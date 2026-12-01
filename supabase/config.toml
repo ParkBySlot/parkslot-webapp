@@ -23,7 +23,7 @@ major_version = 15
 enabled = true
 port = 54323
 
-[inbucket]
+[local_smtp]
 # Local email testing inbox (for auth confirmation emails).
 enabled = true
 port = 54324
@@ -44,7 +44,7 @@ enable_refresh_token_rotation = true
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 # Set true in production to require email verification before login.
 enable_confirmations = false
 
