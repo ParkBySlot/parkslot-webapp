@@ -1,41 +1,28 @@
 # ParkBySlot — Smart Parking Platform
 
-A smart parking platform composed of four applications sharing one REST API.
+Pre-book parking at metro stations, malls, theatres and events. One role-based
+Next.js web app (driver / operator / admin) backed by Supabase.
 
-## Monorepo structure
+## Repo structure
 
 ```
 parkslot-webapp/
-├── backend/             # Shared REST API (Node.js + Express + Supabase/PostgreSQL)
-├── driver-app/          # Driver-facing web app (React)
-├── operator-dashboard/  # Operator dashboard (React)
-├── admin-panel/         # Admin panel (React)
-└── supabase/            # Supabase project config + SQL migrations
-    ├── config.toml
-    └── migrations/
+├── web/        # Next.js app — all screens and route handlers
+├── supabase/   # Supabase config, SQL migrations, seed data
+├── .github/    # CI: applies migrations to Supabase
+├── PLAN.md     # Launch plan and locked decisions
+└── SETUP.md    # How to set up Supabase and run the app
 ```
 
-## Apps & roles
+## Getting started
 
-| App                  | Primary user | Purpose                                            |
-|----------------------|--------------|----------------------------------------------------|
-| `driver-app`         | `driver`     | Find venues, book slots, pay                        |
-| `operator-dashboard` | `operator`   | Manage owned venues, slots, view bookings/revenue  |
-| `admin-panel`        | `admin`      | Platform-wide oversight of all entities            |
-| `backend`            | all          | Shared Express REST API over Supabase Postgres     |
+See [SETUP.md](SETUP.md). In short:
 
-## Stage 1 (current)
+```bash
+cd web
+cp .env.example .env.local   # then fill in values
+npm install
+npm run dev
+```
 
-- [x] Project folder structure
-- [x] Supabase config (auth + Postgres)
-- [x] DB schema: users, venues, slots, bookings, payments
-- [x] SQL migration files
-
-## Getting started (Stage 1 — database)
-
-1. Install the [Supabase CLI](https://supabase.com/docs/guides/cli).
-2. Copy env template: `cp backend/.env.example backend/.env` and fill in values.
-3. Start a local stack: `supabase start` (run from repo root).
-4. Apply migrations: `supabase db reset` (recreates DB and runs every migration).
-
-The migrations live in `supabase/migrations/` and run in filename order.
+Migrations live in `supabase/migrations/` and are applied by GitHub Actions.
